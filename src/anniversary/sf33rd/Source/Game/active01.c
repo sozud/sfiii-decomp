@@ -302,7 +302,7 @@ void Pattern01_0020(PLW* wk) {
 void Pattern01_0021(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -1, -0x7FA0, 0xB, 0x400, 0, -0x7FA0, -1, 0x200);
+        Jump_Attack_Term(wk, -1, 0x8060, 0xB, 0x400, 0, 0x8060, -1, 0x200);
         break;
 
     default:

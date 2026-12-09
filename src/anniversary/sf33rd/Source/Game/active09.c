@@ -468,7 +468,11 @@ void Pattern09_0030(PLW* wk) {
 void Pattern09_0031(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FA0, -0x7FC0, 8, 0x400, 0, -0x7F68, -1, 0x200);
+#if defined(TARGET_DC)
+        Jump_Attack_Term(wk, 0x8060, 0x8040, 9, 0x400, 0, 0x8098, -1, 0x200);
+#else
+        Jump_Attack_Term(wk, 0x8060, 0x8040, 8, 0x400, 0, 0x8098, -1, 0x200);
+#endif
         break;
 
     case 1:
@@ -672,7 +676,7 @@ void Pattern09_0042(PLW* wk) {
 void Pattern09_0043(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7F98, -0x7FA8, 8, 0x40, 0, -1, 0x30, 0x401F);
+        Jump_Attack_Term(wk, 0x8068, 0x8058, 8, 0x40, 0, -1, 0x30, 0x401F);
         break;
 
     default:
@@ -684,7 +688,7 @@ void Pattern09_0043(PLW* wk) {
 void Pattern09_0044(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FA0, -0x7FB0, 8, 0x40, 0, -1, 0x30, 0x400);
+        Jump_Attack_Term(wk, 0x8060, 0x8050, 8, 0x40, 0, -1, 0x30, 0x400);
         break;
 
     default:
@@ -696,7 +700,7 @@ void Pattern09_0044(PLW* wk) {
 void Pattern09_0045(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FA0, -0x7FC0, 8, 0x400, 0, -1, -1, -1);
+        Jump_Attack_Term(wk, 0x8060, 0x8040, 8, 0x400, 0, -1, -1, -1);
         break;
 
     default:
@@ -804,7 +808,11 @@ void Pattern09_0051(PLW* wk) {
 void Pattern09_0052(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Hi_Jump_Command_Attack_Term(wk, 8, 0x1E, 0xA, -1, -1, 0x30, 0, -1, -1, -1);
+#else
         Hi_Jump_Command_Attack_Term(wk, 8, 0x1F, 0xA, -1, -1, 0x30, 0, -1, -1, -1);
+#endif
         break;
 
     default:
@@ -952,7 +960,7 @@ void Pattern09_0063(PLW* wk) {
 void Pattern09_0064(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FA0, -0x7FA8, 9, 0x40, 0, -0x7FB0, -1, 0x400);
+        Jump_Attack_Term(wk, 0x8060, 0x8058, 9, 0x40, 0, 0x8050, -1, 0x400);
         break;
 
     case 1:
@@ -1084,11 +1092,19 @@ void Pattern09_0071(PLW* wk) {
 void Pattern09_0072(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        EM_Term(wk, -0x7FA0, -0x7FF0, 5, 1, -1);
+#if defined(TARGET_DC)
+        EM_Term(wk, 0x8060, 0x8010, 6, 1, -1);
+#else
+        EM_Term(wk, 0x8060, 0x8010, 5, 1, -1);
+#endif
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Normal_Attack(wk, 8, 0x40);
+#else
         Normal_Attack(wk, 9, 0x40);
+#endif
         break;
 
     default:
@@ -1216,11 +1232,19 @@ void Pattern09_0079(PLW* wk) {
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        SA_Term(wk, -1, -0x1, 0x3A, 0);
+#else
         SA_Term(wk, -1, 0x64, 0x3A, 0);
+#endif
         break;
 
     case 2:
+#if defined(TARGET_DC)
+        Command_Attack(wk, 8, 0x8016, 0x9, -1);
+#else
         Command_Attack(wk, 8, 0x8016, 0xA, -1);
+#endif
         break;
 
     default:
@@ -1252,7 +1276,7 @@ void Pattern09_0080(PLW* wk) {
 void Pattern09_0081(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FA0, -0x7FD0, 0x2008, 0x200, 0, -0x7FA0, -1, 0x20);
+        Jump_Attack_Term(wk, 0x8060, 0x8030, 0x2008, 0x200, 0, 0x8060, -1, 0x20);
         break;
 
     case 1:
@@ -1308,7 +1332,11 @@ void Pattern09_0084(PLW* wk) {
 void Pattern09_0085(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_JA_Term(wk, 8, 2, 0x40, 1, -1, -1, -1, -0x7FB0, -0x7FD0, 0x400);
+#if defined(TARGET_DC)
+        ORO_JA_Term(wk, 8, 0, 0x40, 2, -1, -1, -1, 0x8050, 0x8030, 0x400);
+#else
+        ORO_JA_Term(wk, 8, 2, 0x40, 1, -1, -1, -1, 0x8050, 0x8030, 0x400);
+#endif
         break;
 
     default:
@@ -1320,7 +1348,11 @@ void Pattern09_0085(PLW* wk) {
 void Pattern09_0086(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_JA_Term(wk, 8, 0, 0x50, 1, -1, -1, -1, -0x7FB0, -0x7FD0, 0x400);
+#if defined(TARGET_DC)
+        ORO_JA_Term(wk, 8, 0, 0x50, 2, -1, -1, -1, 0x8050, 0x8030, 0x400);
+#else
+        ORO_JA_Term(wk, 8, 0, 0x50, 1, -1, -1, -1, 0x8050, 0x8030, 0x400);
+#endif
         break;
 
     default:
@@ -1332,7 +1364,7 @@ void Pattern09_0086(PLW* wk) {
 void Pattern09_0087(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_JA_Term(wk, 8, 1, 0x40, 2, -1, -1, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_JA_Term(wk, 8, 1, 0x40, 2, -1, -1, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1344,7 +1376,7 @@ void Pattern09_0087(PLW* wk) {
 void Pattern09_0088(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_JA_Term(wk, 8, 1, 0x40, 1, -1, -1, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_JA_Term(wk, 8, 1, 0x40, 1, -1, -1, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1356,7 +1388,11 @@ void Pattern09_0088(PLW* wk) {
 void Pattern09_0089(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Com_Random_Select(wk, 2, 0x40, 0x41, 0x42, 0x43, 1);
+#else
         Com_Random_Select(wk, 2, 0x55, 0x56, 0x57, 0x58, 1);
+#endif
         break;
 
     default:
@@ -1368,7 +1404,7 @@ void Pattern09_0089(PLW* wk) {
 void Pattern09_0090(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_JA_Term(wk, 8, 0, 0x50, 0, -1, -1, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_JA_Term(wk, 8, 0, 0x50, 0, -1, -1, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1380,7 +1416,7 @@ void Pattern09_0090(PLW* wk) {
 void Pattern09_0091(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_JA_Term(wk, 8, 0, 0x50, 2, -1, -1, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_JA_Term(wk, 8, 0, 0x50, 2, -1, -1, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1404,7 +1440,7 @@ void Pattern09_0092(PLW* wk) {
 void Pattern09_0093(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_JA_Term(wk, 8, 1, 0x50, 0, -1, -1, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_JA_Term(wk, 8, 1, 0x50, 0, -1, -1, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1416,7 +1452,11 @@ void Pattern09_0093(PLW* wk) {
 void Pattern09_0094(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Com_Random_Select(wk, 2, 0x40, 0x41, 0x42, 0x43, 1);
+#else
         Com_Random_Select(wk, 2, 0x5A, 0x5B, 0x5C, 0x5D, 1);
+#endif
         break;
 
     default:
@@ -1428,7 +1468,7 @@ void Pattern09_0094(PLW* wk) {
 void Pattern09_0095(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_JCA_Term(wk, 8, 0, 0x40, 1, -1, -0x7FB0, 0x2F, 0xA, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_JCA_Term(wk, 8, 0, 0x40, 1, -1, 0x8050, 0x2F, 0xA, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1440,7 +1480,7 @@ void Pattern09_0095(PLW* wk) {
 void Pattern09_0096(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_JCA_Term(wk, 8, 0, 0x40, 0, -0x7FA0, -1, 0x2F, 0xA, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_JCA_Term(wk, 8, 0, 0x40, 0, 0x8060, -1, 0x2F, 0xA, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1452,7 +1492,7 @@ void Pattern09_0096(PLW* wk) {
 void Pattern09_0097(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_HJCA_Term(wk, 8, 0, 0x40, 0, -0x7FA0, -1, 0x2F, 0xA, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_HJCA_Term(wk, 8, 0, 0x40, 0, 0x8060, -1, 0x2F, 0xA, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1464,7 +1504,7 @@ void Pattern09_0097(PLW* wk) {
 void Pattern09_0098(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_HJA_Term(wk, 8, 1, 0x50, 0, -1, -1, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_HJA_Term(wk, 8, 1, 0x50, 0, -1, -1, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1496,7 +1536,11 @@ void Pattern09_0099(PLW* wk) {
 void Pattern09_0100(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Com_Random_Select(wk, 2, 0x40, 0x41, 0x42, 0x43, 1);
+#else
         Com_Random_Select(wk, 2, 0x36, 0x37, 0x38, 0x39, 1);
+#endif
         break;
 
     default:

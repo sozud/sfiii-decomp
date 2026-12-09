@@ -66,8 +66,8 @@ const s16 nmCE_data[4][3];
 const u16 jpdat_tbl[9][2];
 
 void (*const plpnm_lv_00[59])(PLW* wk);
-void (*const normal_05[])(PLW* wk);
-void (*const normal_06[])(PLW* wk);
+extern void (*const normal_05[])(PLW* wk);
+extern void (*const normal_06[])(PLW* wk);
 
 void Player_normal(PLW* wk) {
 #if defined(TARGET_PS2)

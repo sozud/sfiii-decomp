@@ -373,7 +373,7 @@ const ColorCode pl00_R_1[21] = { { 4, 0, pl00_R_1_00 }, { 4, 0, pl00_R_1_01 }, {
                                  { 4, 0, pl00_R_1_07 }, { 4, 0, pl00_R_1_06 }, { 4, 0, pl00_R_1_05 },
                                  { 4, 0, pl00_R_1_04 }, { 4, 0, pl00_R_1_03 }, { 4, 1, pl00_R_1_02 } };
 
-const ColorCode* pl00_cctbl[][2];
+extern const ColorCode* pl00_cctbl[][2];
 
 void check_new_color_data(WORK* wk);
 void get_new_color_data(WORK* wk, ColorCode* trom, s16* tram);

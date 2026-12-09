@@ -381,7 +381,11 @@ void oh_bg_blk_wv(OPBW* opbw, s32 blk_no, s16 mapx, s16 mapy, s32 trans) {
 void oh_bg_blk_whv(OPBW* opbw, s32 blk_no, s16 mapx, s16 mapy, s32 trans) {
     oh_reload_tex(opbw, blk_no, mapx, mapy);
     opbw->map[mapx][mapy].g_no = blk_no + 0x259;
+#if defined(TARGET_DC)
+    opbw->map[mapx][mapy].hv = 0;
+#else
     opbw->map[mapx][mapy].hv = 3;
+#endif
     opbw->map[mapx][mapy].trans = trans;
     opbw->blk_no = blk_no;
     opbw->map[mapx][mapy].col.full = 0xFFFFFFFF;

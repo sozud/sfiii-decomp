@@ -1,6 +1,10 @@
 #ifndef __eestruct__
 #define __eestruct__
 
+#if defined(TARGET_DC)
+#include "eestruct_dc.h" // SHC 5.x has no 64-bit bitfields
+#else
+
 typedef struct {
     unsigned long long FBP : 9;
     unsigned long long pad09 : 7;
@@ -489,5 +493,7 @@ typedef struct {
 #define SCE_GS_FINISH 0x61
 #define SCE_GS_LABEL 0x62
 #define SCE_GS_NOP 0x7f
+
+#endif // TARGET_DC
 
 #endif

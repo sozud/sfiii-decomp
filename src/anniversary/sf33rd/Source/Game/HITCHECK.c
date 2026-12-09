@@ -369,7 +369,11 @@ s32 check_pat_status(WORK* wk) {
     return 0;
 }
 
+#if defined(TARGET_DC)
+s32 check_blocking_flag(PLW* as, PLW* ds) {
+#else
 s16 check_blocking_flag(PLW* as, PLW* ds) {
+#endif
     WORK_CP* wp;
     s16 num;
 

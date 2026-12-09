@@ -43,9 +43,10 @@ MTX cmtx;
 #if !defined(TARGET_PS2)
 static void matmul(MTX* dst, const MTX* a, const MTX* b) {
     MTX result;
+    int i, j;
 
-    for (int i = 0; i < 4; i++) {
-        for (int j = 0; j < 4; j++) {
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
             result.a[i][j] =
                 a->a[i][0] * b->a[0][j] + a->a[i][1] * b->a[1][j] + a->a[i][2] * b->a[2][j] + a->a[i][3] * b->a[3][j];
         }
@@ -77,6 +78,9 @@ void njSetMatrix(MTX* md, MTX* ms) {
 
 void njScale(MTX* mtx, f32 x, f32 y, f32 z) {
     f32 v0[4];
+#if !defined(TARGET_PS2)
+    int i;
+#endif
 
     v0[0] = x;
     v0[1] = y;
@@ -104,7 +108,7 @@ void njScale(MTX* mtx, f32 x, f32 y, f32 z) {
                          : "r"(v0), "r"(mtx)
                          : "memory");
 #else
-    for (int i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         mtx->a[0][i] *= v0[0];
         mtx->a[1][i] *= v0[1];
         mtx->a[2][i] *= v0[2];
@@ -141,14 +145,16 @@ void njTranslate(MTX* mtx, f32 x, f32 y, f32 z) {
                          : "r"(mtx), "f"(x), "f"(y), "f"(z)
                          : "t0", "t1", "memory");
 #else
-    MTX translation_matrix;
+    {
+        MTX translation_matrix;
 
-    njUnitMatrix(&translation_matrix);
-    translation_matrix.a[3][0] = x;
-    translation_matrix.a[3][1] = y;
-    translation_matrix.a[3][2] = z;
+        njUnitMatrix(&translation_matrix);
+        translation_matrix.a[3][0] = x;
+        translation_matrix.a[3][1] = y;
+        translation_matrix.a[3][2] = z;
 
-    matmul(mtx, &translation_matrix, mtx);
+        matmul(mtx, &translation_matrix, mtx);
+    }
 #endif
 }
 
@@ -194,14 +200,16 @@ void njCalcPoint(MTX* mtx, Vec3* ps, Vec3* pd) {
     pd->y = v0[1];
     pd->z = v0[2];
 #else
-    f32 x = ps->x;
-    f32 y = ps->y;
-    f32 z = ps->z;
-    f32 w = 1.0f;
+    {
+        f32 x = ps->x;
+        f32 y = ps->y;
+        f32 z = ps->z;
+        f32 w = 1.0f;
 
-    pd->x = x * mtx->a[0][0] + y * mtx->a[1][0] + z * mtx->a[2][0] + w * mtx->a[3][0];
-    pd->y = x * mtx->a[0][1] + y * mtx->a[1][1] + z * mtx->a[2][1] + w * mtx->a[3][1];
-    pd->z = x * mtx->a[0][2] + y * mtx->a[1][2] + z * mtx->a[2][2] + w * mtx->a[3][2];
+        pd->x = x * mtx->a[0][0] + y * mtx->a[1][0] + z * mtx->a[2][0] + w * mtx->a[3][0];
+        pd->y = x * mtx->a[0][1] + y * mtx->a[1][1] + z * mtx->a[2][1] + w * mtx->a[3][1];
+        pd->z = x * mtx->a[0][2] + y * mtx->a[1][2] + z * mtx->a[2][2] + w * mtx->a[3][2];
+    }
 #endif
 }
 

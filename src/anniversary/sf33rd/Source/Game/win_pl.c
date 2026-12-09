@@ -44,7 +44,11 @@ void Win_13000(PLW* wk);
 void Win_14000(PLW* wk);
 void urien_dash(PLW* wk);
 void Win_15000(PLW* wk);
+#if defined(TARGET_DC)
+s32 win_select(PLW* /* unused */, s16 num);
+#else
 s16 win_select(PLW* /* unused */, s16 num);
+#endif
 void bonus_game_win_pause(PLW* wk);
 void meta_win_pause(PLW* wk);
 
@@ -1598,7 +1602,11 @@ void Win_15000(PLW* wk) {
     }
 }
 
+#if defined(TARGET_DC)
+s32 win_select(PLW* /* unused */, s16 num) {
+#else
 s16 win_select(PLW* /* unused */, s16 num) {
+#endif
     s16 work = random_16();
     work &= num;
     return work;

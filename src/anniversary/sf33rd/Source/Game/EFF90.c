@@ -7,7 +7,11 @@
 #include "sf33rd/Source/Game/workuser.h"
 
 s32 Check_Disp_90(WORK_Other_CONN* ewk);
+#if defined(TARGET_DC)
+s32 Check_Disp_Pos_90(WORK_Other_CONN* ewk);
+#else
 s16 Check_Disp_Pos_90(WORK_Other_CONN* ewk);
+#endif
 
 void effect_90_move(WORK_Other_CONN* ewk) {
     Check_Pos_OBJ2((WORK_Other*)ewk);
@@ -46,7 +50,11 @@ s32 Check_Disp_90(WORK_Other_CONN* ewk) {
     return 1;
 }
 
+#if defined(TARGET_DC)
+s32 Check_Disp_Pos_90(WORK_Other_CONN* ewk) {
+#else
 s16 Check_Disp_Pos_90(WORK_Other_CONN* ewk) {
+#endif
     s16 y;
 
     if (ewk->wu.dir_step == 2 || ewk->wu.dir_step == 6) {

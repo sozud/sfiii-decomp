@@ -1,7 +1,48 @@
 #ifndef TYPES_H
 #define TYPES_H
 
-#if defined(TARGET_PS2)
+#if defined(TARGET_DC)
+
+// SHC 5.x has no 64-bit integers: the 64-bit types become 32-bit (only PS2-only code uses them)
+typedef char int8_t;
+typedef short int16_t;
+typedef int int32_t;
+typedef long int64_t;
+typedef unsigned char uint8_t;
+typedef unsigned short uint16_t;
+typedef unsigned int uint32_t;
+typedef unsigned long uint64_t;
+typedef unsigned char u_char;
+typedef unsigned short u_short;
+typedef unsigned int u_int;
+typedef unsigned int u_long;
+typedef unsigned int size_t;
+
+typedef char s8;
+typedef short s16;
+typedef int s32;
+typedef long s64;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef unsigned long u64;
+
+typedef float f32;
+typedef double f64;
+
+typedef s32 intptr_t;
+typedef u32 uintptr_t;
+typedef s32 ptrdiff_t;
+
+typedef s32 strlen_t;
+typedef s32 ssize_t;
+
+// stands in for __int128 (see structs.h)
+typedef struct {
+    u32 w[4];
+} q128;
+
+#elif defined(TARGET_PS2)
 
 typedef char int8_t;
 typedef short int16_t;

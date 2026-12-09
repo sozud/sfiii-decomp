@@ -6,6 +6,11 @@
 #include <libdma.h>
 #include <libgraph.h>
 
+#if defined(TARGET_DC)
+// SHC 5.x has no __int128 (only PS2-only structs use it)
+#define __int128 q128
+#endif
+
 typedef struct {
     // total size: 0x4
     s16 l; // offset 0x0, size 0x2
@@ -2309,7 +2314,11 @@ typedef struct {
     s8 trans;                       // offset 0x4, size 0x1
     s8 fine;                        // offset 0x5, size 0x1
     u16 reserved;                   // offset 0x6, size 0x2
+#if defined(TARGET_DC) // SHC 5.x has no zero-length arrays
+    _ps2_split_block splitBlock[1]; // offset 0x8, size 0x0
+#else
     _ps2_split_block splitBlock[0]; // offset 0x8, size 0x0
+#endif
 } _ps2_prog_param;
 
 typedef struct {
@@ -2318,7 +2327,11 @@ typedef struct {
     u32 chunkSize;          // offset 0x4, size 0x4
     u32 maxProgNum;         // offset 0x8, size 0x4
     u32 reserved;           // offset 0xC, size 0x4
+#if defined(TARGET_DC) // SHC 5.x has no zero-length arrays
+    u32 progParamOffset[1]; // offset 0x10, size 0x0
+#else
     u32 progParamOffset[0]; // offset 0x10, size 0x0
+#endif
 } _ps2_prog_chunk;
 
 typedef struct {
@@ -2340,7 +2353,11 @@ typedef struct {
     u32 chunkSize;                // offset 0x4, size 0x4
     u32 maxVagInfoNum;            // offset 0x8, size 0x4
     u32 reserved;                 // offset 0xC, size 0x4
+#if defined(TARGET_DC) // SHC 5.x has no zero-length arrays
+    _ps2_vagi_param vagiParam[1]; // offset 0x10, size 0x0
+#else
     _ps2_vagi_param vagiParam[0]; // offset 0x10, size 0x0
+#endif
 } _ps2_vagi_chunk;
 
 typedef struct {
@@ -2349,7 +2366,11 @@ typedef struct {
     u32 chunkSize;                // offset 0x4, size 0x4
     u32 maxSmplNum;               // offset 0x8, size 0x4
     u32 reserved;                 // offset 0xC, size 0x4
+#if defined(TARGET_DC) // SHC 5.x has no zero-length arrays
+    _ps2_smpl_param smplParam[1]; // offset 0x10, size 0x0
+#else
     _ps2_smpl_param smplParam[0]; // offset 0x10, size 0x0
+#endif
 } _ps2_smpl_chunk;
 
 typedef struct {
@@ -2406,7 +2427,11 @@ typedef struct {
     // total size: 0x8
     s32 result; // offset 0x0, size 0x4
     u32 guid;   // offset 0x4, size 0x4
+#if defined(TARGET_DC) // SHC 5.x has no zero-length arrays
+    u8 data[1]; // offset 0x8, size 0x0
+#else
     u8 data[0]; // offset 0x8, size 0x0
+#endif
 } CSE_RPCQUEUE_RESULT;
 
 typedef struct {

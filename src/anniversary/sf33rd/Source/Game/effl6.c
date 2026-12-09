@@ -73,7 +73,11 @@ void effl6_flont(WORK_Other* ewk) {
 
         if (ewk->wu.cg_type == 0xFF) {
             ewk->wu.routine_no[1]++;
+#if defined(TARGET_DC)
+            set_char_move_init(&ewk->wu, 1, 52);
+#else
             set_char_move_init(&ewk->wu, 1, 59);
+#endif
         }
 
         break;

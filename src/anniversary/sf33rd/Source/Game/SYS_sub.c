@@ -197,7 +197,11 @@ void Clear_Personal_Data(s16 PL_id) {
     }
 }
 
+#if defined(TARGET_DC)
+s32 Check_Count_Cut(s16 PL_id, s16 Limit) {
+#else
 s16 Check_Count_Cut(s16 PL_id, s16 Limit) {
+#endif
     s16 xx;
 
     Continue_Cut[PL_id] = 0;

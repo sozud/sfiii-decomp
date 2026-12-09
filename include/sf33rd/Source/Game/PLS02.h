@@ -14,7 +14,11 @@ s32 random_32();
 s32 random_32_com();
 s32 random_32_ex_com();
 s8 get_guard_direction(WORK* as, WORK* ds);
+#if defined(TARGET_DC)
+s32 cal_attdir(WORK* wk);
+#else
 s16 cal_attdir(WORK* wk);
+#endif
 s16 cal_attdir_flip(s16 dir);
 s16 get_kind_of_head_dm(s16 dir, s8 drl);
 s16 get_kind_of_trunk_dm(s16 dir, s8 drl);
@@ -44,7 +48,11 @@ void check_body_touch();
 void check_body_touch2();
 s32 check_be_car_object();
 s16 get_sel_hosei_tbl_ix(s16 plnum);
+#if defined(TARGET_DC)
+s32 check_work_position_bonus(WORK* hm, s16 tx);
+#else
 s16 check_work_position_bonus(WORK* hm, s16 tx);
+#endif
 void set_hit_stop_hit_quake(WORK* wk);
 void add_sp_arts_gauge_paring(PLW* wk);
 void add_sp_arts_gauge_nagenuke(PLW* wk);

@@ -80,7 +80,7 @@ void Shell13_0004(PLW* wk) {
         break;
 
     case 1:
-        Jump_Attack_Term(wk, -0x7F78, -0x7FD0, 0xB, 0x200, 0, -0x7FB0, -1, 0x20);
+        Jump_Attack_Term(wk, 0x8088, 0x8030, 0xB, 0x200, 0, 0x8050, -1, 0x20);
         break;
 
     case 2:
@@ -148,7 +148,7 @@ void Shell13_0008(PLW* wk) {
         break;
 
     case 1:
-        Jump_Attack_Term(wk, -0x7F78, -0x7FD0, 0xB, 0x20, 0, -0x7FB0, -1, 0x200);
+        Jump_Attack_Term(wk, 0x8088, 0x8030, 0xB, 0x20, 0, 0x8050, -1, 0x200);
         break;
 
     case 2:

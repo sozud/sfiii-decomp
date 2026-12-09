@@ -968,7 +968,7 @@ void Pattern03_0061(PLW* wk) {
 void Pattern03_0062(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Hi_Jump_Attack_Term(wk, -0x7FA0, -0x7FC0, 8, 0x20, 0, -0x7FA0, 8, 0x200);
+        Hi_Jump_Attack_Term(wk, 0x8060, 0x8040, 8, 0x20, 0, 0x8060, 8, 0x200);
         break;
 
     case 1:

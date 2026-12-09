@@ -635,7 +635,7 @@ void Pattern05_0042(PLW* wk) {
 void Pattern05_0043(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7F90, -0x7FA8, 8, 0x40, 0, -1, 0x30, 0x401F);
+        Jump_Attack_Term(wk, 0x8070, 0x8058, 8, 0x40, 0, -1, 0x30, 0x401F);
         break;
 
     default:
@@ -647,7 +647,7 @@ void Pattern05_0043(PLW* wk) {
 void Pattern05_0044(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7F90, -0x7FA8, 8, 0x40, 0, -1, 0x30, 0x400);
+        Jump_Attack_Term(wk, 0x8070, 0x8058, 8, 0x40, 0, -1, 0x30, 0x400);
         break;
 
     default:
@@ -683,15 +683,27 @@ void Pattern05_0045(PLW* wk) {
 void Pattern05_0046(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Walk(wk, 0, 0x15, 0);
+#else
         Walk(wk, 0, 0x20, 0);
+#endif
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Walk(wk, 1, 0x13, 0);
+#else
         Walk(wk, 1, 0x20, 0);
+#endif
         break;
 
     case 2:
+#if defined(TARGET_DC)
+        Walk(wk, 0, 0x10, 0);
+#else
         Walk(wk, 0, 0x30, 0);
+#endif
         break;
 
     default:
@@ -755,7 +767,11 @@ void Pattern05_0051(PLW* wk) {
 void Pattern05_0052(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Hi_Jump_Command_Attack_Term(wk, 8, 0x1E, 0xA, -1, -1, 0x30, 0, -1, -1, -1);
+#else
         Hi_Jump_Command_Attack_Term(wk, 8, 0x1F, 0xA, -1, -1, 0x30, 0, -1, -1, -1);
+#endif
         break;
 
     default:
@@ -899,7 +915,7 @@ void Pattern05_0063(PLW* wk) {
 void Pattern05_0064(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -1, 0x50, 8, 0x402, 2, -0x7F80, -1, 0x20);
+        Jump_Attack_Term(wk, -1, 0x50, 8, 0x402, 2, 0x8080, -1, 0x20);
         break;
     default:
         End_Pattern(wk);
@@ -910,7 +926,7 @@ void Pattern05_0064(PLW* wk) {
 void Pattern05_0065(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -1, 0x50, 8, 0x202, 2, -0x7F80, -1, 0x20);
+        Jump_Attack_Term(wk, -1, 0x50, 8, 0x202, 2, 0x8080, -1, 0x20);
         break;
 
     default:

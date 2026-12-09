@@ -32,7 +32,11 @@ void Pattern07_0001(PLW* wk) {
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Normal_Attack(wk, 11, 0x102);
+#else
         Normal_Attack(wk, 8, 0x102);
+#endif
         break;
 
     case 2:
@@ -200,7 +204,7 @@ void Pattern07_0009(PLW* wk) {
 void Pattern07_0010(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7F90, -0x7FC0, 8, 0x40, 0, -0x7F90, -1, 0x200);
+        Jump_Attack_Term(wk, 0x8070, 0x8040, 8, 0x40, 0, 0x8070, -1, 0x200);
         break;
     case 1:
         Normal_Attack(wk, 9, 0x102);
@@ -577,7 +581,7 @@ void Pattern07_0030(PLW* wk) {
 void Pattern07_0031(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FA0, -0x7FC0, 9, 0x200, 0, -0x7F68, -1, 0x200);
+        Jump_Attack_Term(wk, 0x8060, 0x8040, 9, 0x200, 0, 0x8098, -1, 0x200);
         break;
 
     case 1:
@@ -809,7 +813,7 @@ void Pattern07_0042(PLW* wk) {
 void Pattern07_0043(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FA0, -0x7FC0, 8, 0x40, 0, -1, 0x30, 0x4020);
+        Jump_Attack_Term(wk, 0x8060, 0x8040, 8, 0x40, 0, -1, 0x30, 0x4020);
         break;
 
     default:
@@ -821,7 +825,7 @@ void Pattern07_0043(PLW* wk) {
 void Pattern07_0044(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FA0, -0x7FC0, 8, 0x40, 0, -1, 0x30, 0x400);
+        Jump_Attack_Term(wk, 0x8060, 0x8040, 8, 0x40, 0, -1, 0x30, 0x400);
         break;
 
     default:
@@ -833,7 +837,7 @@ void Pattern07_0044(PLW* wk) {
 void Pattern07_0045(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FA0, -0x7FC0, 8, 0x400, 0, -1, -1, -1);
+        Jump_Attack_Term(wk, 0x8060, 0x8040, 8, 0x400, 0, -1, -1, -1);
         break;
 
     default:
@@ -937,7 +941,11 @@ void Pattern07_0051(PLW* wk) {
 void Pattern07_0052(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Hi_Jump_Command_Attack_Term(wk, 8, 0x8126, 0xA, -1, -1, 0x30, 2, -1, -1, -1);
+#else
         Hi_Jump_Command_Attack_Term(wk, 8, 0x8126, 0xA, -1, -1, 0x30, 0, -1, -1, -1);
+#endif
         break;
 
     default:
@@ -985,7 +993,11 @@ void Pattern07_0055(PLW* wk) {
 void Pattern07_0056(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Jump_Command_Attack_Term(wk, 8, 0x8126, 9, -1, -1, 0x40, 2, -1, -1, -1);
+#else
         Jump_Command_Attack_Term(wk, 8, 0x8126, 9, -1, -1, 0x40, 1, -1, -1, -1);
+#endif
         break;
 
     default:
@@ -1049,7 +1061,11 @@ void Pattern07_0060(PLW* wk) {
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Walk(wk, 1, 0x13, 0);
+#else
         Walk(wk, 1, 0x14, 0);
+#endif
         break;
 
     case 2:
@@ -1209,7 +1225,7 @@ void Pattern07_0070(PLW* wk) {
         break;
 
     case 1:
-        EM_Term(wk, 0x50, -0x7FB0, 8, 1, -1);
+        EM_Term(wk, 0x50, 0x8050, 8, 1, -1);
         break;
 
     case 2:
@@ -1229,11 +1245,11 @@ void Pattern07_0071(PLW* wk) {
         break;
 
     case 1:
-        EM_Term(wk, 0x50, -0x7FB0, 8, 1, -1);
+        EM_Term(wk, 0x50, 0x8050, 8, 1, -1);
         break;
 
     case 2:
-        SA_Term(wk, 0x48, 0xFFFF, 0xFFFF, 0);
+        SA_Term(wk, 0x48, -1, -1, 0);
         break;
 
     case 3:

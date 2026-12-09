@@ -112,7 +112,11 @@ void Pattern08_0005(PLW* wk) {
         break;
 
     case 2:
+#if defined(TARGET_DC)
+        J_Command_Attack(wk, 8, 0x1E, 10, -1);
+#else
         J_Command_Attack(wk, 8, 0x1E, 9, -1);
+#endif
         break;
 
     default:
@@ -252,7 +256,11 @@ void Pattern08_0013(PLW* wk) {
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Normal_Attack(wk, 0x9, 0x202);
+#else
         Normal_Attack(wk, 0xB, 0x202);
+#endif
         break;
 
     case 2:
@@ -660,7 +668,7 @@ void Pattern08_0037(PLW* wk) {
 void Pattern08_0038(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        SA_Term(wk, 0x39, 0x3A, 0xFFFF, 0);
+        SA_Term(wk, 0x39, 0x3A, -1, 0);
         break;
 
     case 1:
@@ -910,11 +918,19 @@ void Pattern08_0053(PLW* wk) {
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        J_Command_Attack(wk, 12, 0x0, 0xB, -1);
+#else
         J_Command_Attack(wk, 8, 0x1D, 0xA, -1);
+#endif
         break;
 
     case 2:
+#if defined(TARGET_DC)
+        Command_Attack(wk, 8, 30, 0x9, -1);
+#else
         Command_Attack(wk, 8, 1, 0xA, -1);
+#endif
         break;
 
     default:

@@ -872,7 +872,11 @@ s32 check_nm_attack(PLW* wk) {
     return 1;
 }
 
+#if defined(TARGET_DC)
+s32 hikusugi_check(WORK* wk) {
+#else
 s16 hikusugi_check(WORK* wk) {
+#endif
     s16 rnum = 0;
 
     if ((wk->mvxy.a[1].real.h < 0) && (wk->xyz[1].disp.pos < 16)) {
@@ -1257,7 +1261,11 @@ s16 renbanshot_conpaneshot(const s16* dadr, s16 pow) {
     return rc_shot_conv[dadr[pow] & 0xF];
 }
 
+#if defined(TARGET_DC)
+s32 datacmd_conpanecmd(s16 dat) {
+#else
 s16 datacmd_conpanecmd(s16 dat) {
+#endif
     dat = (dat & 0x700) >> 1 | (dat & 0x7F);
     return dat;
 }

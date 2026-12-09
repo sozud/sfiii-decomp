@@ -412,7 +412,7 @@ void Passive06_0028(PLW* wk) {
         break;
 
     case 1:
-        EM_Term(wk, -1, -0x7F80, 6, 1, -1);
+        EM_Term(wk, -1, 0x8080, 6, 1, -1);
         break;
 
     case 2:
@@ -432,11 +432,15 @@ void Passive06_0029(PLW* wk) {
         break;
 
     case 1:
-        EM_Term(wk, -1, -0x7F80, 6, 1, -1);
+        EM_Term(wk, -1, 0x8080, 6, 1, -1);
         break;
 
     case 2:
+#if defined(TARGET_DC)
+        Command_Attack(wk, 8, 0x1F, 10, -0x1);
+#else
         Command_Attack(wk, 8, 0x1F, 10, 0x70);
+#endif
         break;
 
     default:
@@ -588,7 +592,7 @@ void Passive06_0036(PLW* wk) {
         break;
 
     case 1:
-        EM_Term(wk, -1, -0x7F80, 6, 1, -1);
+        EM_Term(wk, -1, 0x8080, 6, 1, -1);
         break;
 
     case 2:
@@ -596,7 +600,11 @@ void Passive06_0036(PLW* wk) {
         break;
 
     case 3:
+#if defined(TARGET_DC)
+        Normal_Attack(wk, 8, 0x20);
+#else
         Normal_Attack(wk, 8, 0x10);
+#endif
         break;
 
     default:
@@ -612,7 +620,7 @@ void Passive06_0037(PLW* wk) {
         break;
 
     case 1:
-        EM_Term(wk, -1, -0x7F80, 6, 1, -1);
+        EM_Term(wk, -1, 0x8080, 6, 1, -1);
         break;
 
     case 2:
@@ -636,7 +644,7 @@ void Passive06_0038(PLW* wk) {
         break;
 
     case 1:
-        EM_Term(wk, -1, -0x7F80, 6, 1, -1);
+        EM_Term(wk, -1, 0x8080, 6, 1, -1);
         break;
 
     case 2:
@@ -660,7 +668,7 @@ void Passive06_0039(PLW* wk) {
         break;
 
     case 1:
-        EM_Term(wk, -1, -0x7FB0, 6, 1, -1);
+        EM_Term(wk, -1, 0x8050, 6, 1, -1);
         break;
 
     case 2:
@@ -892,11 +900,11 @@ void Passive06_0050(PLW* wk) {
 void Passive06_0051(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        EM_Term(wk, -0x7F60, -1, 6, 1, -1);
+        EM_Term(wk, 0x80A0, -1, 6, 1, -1);
         break;
 
     case 1:
-        Jump_Attack_Term(wk, -0x7F90, 0x38, 8, 0x400, 2, -1, -1, -1);
+        Jump_Attack_Term(wk, 0x8070, 0x38, 8, 0x400, 2, -1, -1, -1);
         break;
 
     default:
@@ -1020,7 +1028,7 @@ void Passive06_0056(PLW* wk) {
 void Passive06_0057(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        EM_Term(wk, -1, -0x7FA0, 6, 1, -1);
+        EM_Term(wk, -1, 0x8060, 6, 1, -1);
         break;
 
     case 1:
@@ -1028,7 +1036,7 @@ void Passive06_0057(PLW* wk) {
         break;
 
     case 2:
-        EM_Term(wk, -1, -0x7FF8, 6, 1, -1);
+        EM_Term(wk, -1, 0x8008, 6, 1, -1);
         break;
 
     case 3:
@@ -1068,7 +1076,11 @@ void Passive06_0058(PLW* wk) {
 void Passive06_0059(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Search_Back_Term(wk, 0x60, 6, 0x2F);
+#else
         Search_Back_Term(wk, 0x60, 6, 0x2D);
+#endif
         break;
 
     case 1:
@@ -1080,7 +1092,11 @@ void Passive06_0059(PLW* wk) {
         break;
 
     case 3:
+#if defined(TARGET_DC)
+        Com_Random_Select(wk, 6, 0x51, 0x1C, 0x4D, 0x25, 1);
+#else
         Com_Random_Select(wk, 6, 0x41, 0x2D, 0x31, 0x3C, 1);
+#endif
         break;
 
     default:
@@ -1116,7 +1132,7 @@ void Passive06_0061(PLW* wk) {
 void Passive06_0062(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7F68, -0x7FC0, 8, 0x200, 0, -0x7F68, -1, 0x400);
+        Jump_Attack_Term(wk, 0x8098, 0x8040, 8, 0x200, 0, 0x8098, -1, 0x400);
         break;
 
     default:
@@ -1128,7 +1144,7 @@ void Passive06_0062(PLW* wk) {
 void Passive06_0063(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7F68, -0x7FC0, 8, 0x400, 0, -0x7F68, -1, 0x400);
+        Jump_Attack_Term(wk, 0x8098, 0x8040, 8, 0x400, 0, 0x8098, -1, 0x400);
         break;
 
     default:
@@ -1140,7 +1156,7 @@ void Passive06_0063(PLW* wk) {
 void Passive06_0064(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FA8, -0x7FC0, 9, 0x200, 0, -0x7FA8, -1, 0x400);
+        Jump_Attack_Term(wk, 0x8058, 0x8040, 9, 0x200, 0, 0x8058, -1, 0x400);
         break;
 
     case 1:
@@ -1696,7 +1712,11 @@ void Passive06_0091(PLW* wk) {
         break;
 
     case 2:
+#if defined(TARGET_DC)
+        Com_Random_Select(wk, 6, 0x41, 0x2D, 0x31, 0x65, 0);
+#else
         Com_Random_Select(wk, 6, 0x3C, 0x3D, 0x3F, 0x65, 0);
+#endif
         break;
 
     default:
@@ -1776,7 +1796,11 @@ void Passive06_0095(PLW* wk) {
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Com_Random_Select(wk, 6, 0x41, 0x2D, 0x31, 0x65, 0);
+#else
         Com_Random_Select(wk, 6, 0x3C, 0x3D, 0x3F, 0x65, 0);
+#endif
         break;
 
     default:
@@ -1988,7 +2012,7 @@ void Passive06_0108(PLW* wk) {
         break;
 
     case 1:
-        EM_Term(wk, -1, -0x7FB0, 6, 1, -1);
+        EM_Term(wk, -1, 0x8050, 6, 1, -1);
         break;
 
     case 2:
@@ -2204,7 +2228,7 @@ void Passive06_0120(PLW* wk) {
 void Passive06_0121(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        EM_Term(wk, -1, -0x7FB0, 6, 1, -1);
+        EM_Term(wk, -1, 0x8050, 6, 1, -1);
         break;
 
     case 1:
@@ -2368,7 +2392,7 @@ void Passive06_0131(PLW* wk) {
         break;
 
     case 1:
-        Jump_Attack_Term(wk, -0x7F90, -0x7FA8, 8, 0x42, 0, -0x7F68, -1, 0x400);
+        Jump_Attack_Term(wk, 0x8070, 0x8058, 8, 0x42, 0, 0x8098, -1, 0x400);
         break;
 
     default:
@@ -2484,7 +2508,7 @@ void Passive06_0136(PLW* wk) {
         break;
 
     case 1:
-        Jump_Attack_Term(wk, -0x7F90, -0x7FA8, 9, 0x42, 0, -0x7F68, -1, 0x400);
+        Jump_Attack_Term(wk, 0x8070, 0x8058, 9, 0x42, 0, 0x8098, -1, 0x400);
         break;
 
     case 2:
@@ -2536,7 +2560,7 @@ void Passive06_0138(PLW* wk) {
 void Passive06_0139(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Hi_Jump_Attack_Term(wk, -0x7F88, -0x7FA8, 9, 0x400, 0, -0x7F68, -1, 0x400);
+        Hi_Jump_Attack_Term(wk, 0x8078, 0x8058, 9, 0x400, 0, 0x8098, -1, 0x400);
         break;
 
     case 1:
@@ -2556,7 +2580,7 @@ void Passive06_0139(PLW* wk) {
 void Passive06_0140(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Hi_Jump_Attack_Term(wk, -0x7F88, -0x7FA8, 9, 0x400, 0, -0x7F68, -1, 0x400);
+        Hi_Jump_Attack_Term(wk, 0x8078, 0x8058, 9, 0x400, 0, 0x8098, -1, 0x400);
         break;
 
     case 1:
@@ -2588,7 +2612,7 @@ void Passive06_0141(PLW* wk) {
 void Passive06_0142(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Hi_Jump_Attack_Term(wk, -0x7F88, -0x7FA8, 9, 0x400, 0, -0x7F68, -1, 0x400);
+        Hi_Jump_Attack_Term(wk, 0x8078, 0x8058, 9, 0x400, 0, 0x8098, -1, 0x400);
         break;
 
     case 1:
@@ -2604,11 +2628,15 @@ void Passive06_0142(PLW* wk) {
 void Passive06_0143(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Hi_Jump_Attack_Term(wk, -0x7F88, -0x7FA8, 9, 0x400, 0, -0x7F68, -1, 0x400);
+        Hi_Jump_Attack_Term(wk, 0x8078, 0x8058, 9, 0x400, 0, 0x8098, -1, 0x400);
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Normal_Attack(wk, 8, 0x42);
+#else
         Normal_Attack(wk, 8, 0x40);
+#endif
         break;
 
     default:
@@ -2620,11 +2648,15 @@ void Passive06_0143(PLW* wk) {
 void Passive06_0144(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Hi_Jump_Attack_Term(wk, -0x7F88, -0x7FA8, 9, 0x400, 0, -0x7F68, -1, 0x400);
+        Hi_Jump_Attack_Term(wk, 0x8078, 0x8058, 9, 0x400, 0, 0x8098, -1, 0x400);
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Normal_Attack(wk, 8, 0x42);
+#else
         Normal_Attack(wk, 8, 0x20);
+#endif
         break;
 
     default:
@@ -2636,7 +2668,7 @@ void Passive06_0144(PLW* wk) {
 void Passive06_0145(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7F00, 0x38, 8, 0x400, 1, -1, -1, -1);
+        Jump_Attack_Term(wk, 0x8100, 0x38, 8, 0x400, 1, -1, -1, -1);
         break;
 
     default:
@@ -2648,7 +2680,7 @@ void Passive06_0145(PLW* wk) {
 void Passive06_0146(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7F00, 0x38, 8, 0x200, 1, -1, -1, -1);
+        Jump_Attack_Term(wk, 0x8100, 0x38, 8, 0x200, 1, -1, -1, -1);
         break;
 
     default:

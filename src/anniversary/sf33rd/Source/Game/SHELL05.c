@@ -80,7 +80,7 @@ void Shell05_0004(PLW* wk) {
         break;
 
     case 1:
-        Jump_Attack_Term(wk, -0x7FA8, -0x7FD0, 0xB, 0x200, 0, -0x7FB0, -1, 0x20);
+        Jump_Attack_Term(wk, 0x8058, 0x8030, 0xB, 0x200, 0, 0x8050, -1, 0x20);
         break;
 
     case 2:
@@ -132,7 +132,7 @@ void Shell05_0006(PLW* wk) {
 void Shell05_0007(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -1, 0x50, 8, 0x202, 2, -0x7F80, -1, 0x20);
+        Jump_Attack_Term(wk, -1, 0x50, 8, 0x202, 2, 0x8080, -1, 0x20);
         break;
 
     default:
@@ -148,7 +148,7 @@ void Shell05_0008(PLW* wk) {
         break;
 
     case 1:
-        Jump_Attack_Term(wk, -0x7FA8, -0x7FD0, 0xB, 0x20, 0, -0x7FB0, -1, 0x200);
+        Jump_Attack_Term(wk, 0x8058, 0x8030, 0xB, 0x20, 0, 0x8050, -1, 0x200);
         break;
 
     case 2:

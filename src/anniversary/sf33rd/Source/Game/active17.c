@@ -304,7 +304,7 @@ void Pattern17_0020(PLW* wk) {
 void Pattern17_0021(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -1, -0x7FA0, 0xB, 0x200, 0, -0x7FA0, -1, 0x200);
+        Jump_Attack_Term(wk, -1, 0x8060, 0xB, 0x200, 0, 0x8060, -1, 0x200);
         break;
 
     default:
@@ -1260,7 +1260,7 @@ void Pattern17_0076(PLW* wk) {
 void Pattern17_0077(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Lever_On(wk, 1, 0xFFFF);
+        Lever_On(wk, 1, -1);
         break;
 
     case 1:
@@ -1360,7 +1360,7 @@ void Pattern17_0080(PLW* wk) {
 void Pattern17_0081(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Lever_On(wk, 1, 0xFFFF);
+        Lever_On(wk, 1, -1);
         break;
 
     case 1:

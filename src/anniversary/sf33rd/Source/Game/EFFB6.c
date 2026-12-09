@@ -8,7 +8,11 @@
 #include <string.h>
 
 #if !defined(TARGET_PS2)
+#if defined(TARGET_DC)
+#include <string.h> // no strings.h on DC
+#else
 #include <strings.h>
+#endif
 #endif
 
 void get_message_conn_data(WORK_Other_CONN* ewk, s16 kind, s16 pl, s16 msg);

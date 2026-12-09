@@ -58,7 +58,7 @@ s32 Check_LDREQ_Queue_Union(s16 ix);
 
 // forward decls
 const LDREQ_Process_Func ldreq_process[6];
-s8* ldreq_process_name[];
+extern s8* ldreq_process_name[];
 const LDREQ_TBL ldreq_tbl[294];
 const s16 ldreq_ix[43][2];
 

@@ -56,7 +56,7 @@ void Shell01_0003(PLW* wk) {
         break;
 
     case 1:
-        Jump_Attack_Term(wk, -0x7FA0, 0x30, 8, 0x400, 0, -1, -1, -1);
+        Jump_Attack_Term(wk, 0x8060, 0x30, 8, 0x400, 0, -1, -1, -1);
         break;
 
     default:

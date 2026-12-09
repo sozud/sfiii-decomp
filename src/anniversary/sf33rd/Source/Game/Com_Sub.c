@@ -39,115 +39,427 @@ s8 Lv;
 s8 Rnd;
 
 // forward decls
+#if defined(TARGET_DC)
+void End_Pattern();
+#else
 void End_Pattern(PLW* wk);
+#endif
+#if defined(TARGET_DC)
+void Next_Be_Passive();
+#else
 void Next_Be_Passive(PLW* wk, s32);
+#endif
 void Turn_Over_On(PLW* wk);
+#if defined(TARGET_DC)
+void Only_Shot();
+#else
 void Only_Shot(PLW* wk, s16 Lever_Data);
+#endif
+#if defined(TARGET_DC)
+void Lever_On();
+#else
 void Lever_On(PLW* wk, u16 LR_Lever, u16 UD_Lever);
+#endif
 void Lever_Off(PLW* wk);
 void Pierce_On(PLW* wk);
 void Setup_DENJIN_LEVEL(PLW* wk);
+#if defined(TARGET_DC)
+void Push_Shot();
+#else
 void Push_Shot(PLW* wk, s16 Power_Level);
+#endif
 s32 Check_Exit_DENJIN(PLW* wk);
+#if defined(TARGET_DC)
+void Keep_Away();
+#else
 void Keep_Away(PLW* wk, s16 Target_Pos, s16 Option);
+#endif
 void Setup_KA_Jump(PLW* wk);
 void Setup_KA_Walk(PLW* wk);
+#if defined(TARGET_DC)
+void Search_Back_Term();
+#else
 void Search_Back_Term(PLW* wk, s16 Move_Value, s16 Next_Action, s16 Next_Menu);
+#endif
+#if defined(TARGET_DC)
+void Approach_Walk();
+#else
 void Approach_Walk(PLW* wk, s16 Target_Pos, s16 Option);
+#endif
+#if defined(TARGET_DC)
+s32 Check_Arrival();
+#else
 s32 Check_Arrival(PLW* wk, s16 Target_Pos, s16 Option);
+#endif
+#if defined(TARGET_DC)
+void Walk();
+#else
 void Walk(PLW* wk, u16 Lever, s16 Time, s16 unused);
+#endif
+#if defined(TARGET_DC)
+void Forced_Guard();
+#else
 void Forced_Guard(PLW* wk, s16 Guard_Type);
+#endif
+#if defined(TARGET_DC)
+void Provoke();
+#else
 void Provoke(PLW* wk, s16 Lever);
+#endif
+#if defined(TARGET_DC)
+void Normal_Attack();
+#else
 void Normal_Attack(PLW* wk, s16 Reaction, u16 Lever_Data);
+#endif
 s32 Small_Jump_Measure(PLW* wk);
+#if defined(TARGET_DC)
+void Normal_Attack_SP();
+#else
 void Normal_Attack_SP(PLW* wk, s16 Reaction, u16 Lever_Data, s16 Time);
+#endif
+#if defined(TARGET_DC)
+void Adjust_Attack();
+#else
 void Adjust_Attack(PLW* wk, s16 Reaction, u16 Lever_Data);
+#endif
 s32 Check_Squat(PLW* wk);
+#if defined(TARGET_DC)
+s32 Check_Start_Normal_Attack();
+#else
 s32 Check_Start_Normal_Attack(PLW* wk, s16 Reaction, u16 Lever_Data); // extra arg unused
+#endif
+#if defined(TARGET_DC)
+void Lever_Attack();
+#else
 void Lever_Attack(PLW* wk, s16 Reaction, u16 Lever, u16 Lever_Data);
+#endif
+#if defined(TARGET_DC)
+void Lever_Attack_SP();
+#else
 void Lever_Attack_SP(PLW* wk, s16 Reaction, u16 Lever, u16 Lever_Data, s16 Time);
+#endif
+#if defined(TARGET_DC)
+s32 Setup_Guard_Lever();
+#else
 s32 Setup_Guard_Lever(PLW* wk, u16 Lever);
+#endif
+#if defined(TARGET_DC)
+s32 Check_Start_Lever_Attack();
+#else
 s32 Check_Start_Lever_Attack(PLW* wk, u16 Lever, u16 Lever_Data); // extra args
+#endif
+#if defined(TARGET_DC)
+void SA_Term();
+#else
 void SA_Term(PLW* wk, u16 SA0, u16 SA1, u16 SA2, u16 Term_No);
+#endif
+#if defined(TARGET_DC)
+s32 DENJIN_Check();
+#else
 s32 DENJIN_Check(PLW* wk, u16 SA2, u16* xx, u16 Term_No);
+#endif
+#if defined(TARGET_DC)
+s32 YAGYOU_Check();
+#else
 s32 YAGYOU_Check(PLW* wk, s16* xx, u16 Term_No);
+#endif
+#if defined(TARGET_DC)
+s32 SA_Range_Check();
+#else
 s32 SA_Range_Check(PLW* wk, s16 SA_No, u16 Range);
+#endif
+#if defined(TARGET_DC)
+void Check_SA();
+#else
 void Check_SA(PLW* wk, s16 Next_Action, s16 Next_Menu);
+#endif
+#if defined(TARGET_DC)
+void Check_EX();
+#else
 void Check_EX(PLW* wk, s16 Next_Action, s16 Next_Menu);
+#endif
+#if defined(TARGET_DC)
+void Check_SA_Full();
+#else
 void Check_SA_Full(PLW* wk, s16 Next_Action, s16 Next_Menu);
+#endif
+#if defined(TARGET_DC)
+void Branch_Unit_Area();
+#else
 void Branch_Unit_Area(PLW* wk, s16 Next_Action, s16 Menu_00, s16 Menu_01, s16 Menu_02, s16 Menu_03);
+#endif
+#if defined(TARGET_DC)
+void Com_Random_Select();
+#else
 void Com_Random_Select(PLW* wk, s16 Next_Action, s16 Menu_00, s16 Menu_01, s16 Menu_02, s16 Menu_03, s16 Rnd_Type);
+#endif
+#if defined(TARGET_DC)
+void Branch_Wait_Area();
+#else
 void Branch_Wait_Area(PLW* wk, s16 Time_00, s16 Time_01, s16 Time_02, s16 Time_03);
+#endif
+#if defined(TARGET_DC)
+void Wait();
+#else
 void Wait(PLW* wk, s16 Time); // unused arg
+#endif
+#if defined(TARGET_DC)
+void Look();
+#else
 void Look(PLW* wk, s16 Time);
+#endif
+#if defined(TARGET_DC)
+void Keep_Status();
+#else
 void Keep_Status(PLW* wk, u16 Lever_Data, s16 Option_Data);
+#endif
 void VS_Jump_Guard(PLW* wk);
+#if defined(TARGET_DC)
+void Wait_Lie();
+#else
 void Wait_Lie(PLW* wk, u16 Lever_Data);
+#endif
+#if defined(TARGET_DC)
+void Wait_Get_Up();
+#else
 void Wait_Get_Up(PLW* wk, u16 Lever_Data, s16 Option);
+#endif
+#if defined(TARGET_DC)
+s32 Check_Wait_Term();
+#else
 s32 Check_Wait_Term(PLW* wk, s16 Option);
+#endif
+#if defined(TARGET_DC)
+void Wait_Attack_Complete();
+#else
 void Wait_Attack_Complete(PLW* wk, u16 Lever_Data, s16 Option);
+#endif
+#if defined(TARGET_DC)
+s32 Check_Exit_Guard();
+#else
 s32 Check_Exit_Guard(PLW* wk, s16 Option);
+#endif
+#if defined(TARGET_DC)
+void Short_Range_Attack();
+#else
 void Short_Range_Attack(PLW* wk, s16 Reaction, u16 Lever_Data, s16 Next_Action, s16 Next_Menu);
+#endif
+#if defined(TARGET_DC)
+void EM_Term();
+#else
 void EM_Term(PLW* wk, s16 Range_X, s16 Range_Y, s16 Exit_Number, s16 Next_Action, s16 Next_Menu);
+#endif
+#if defined(TARGET_DC)
+void SHELL_Term();
+#else
 void SHELL_Term(PLW* wk, s16 Next_Command, s16 Exit_Number, s16 Next_Action, s16 Next_Menu, s16 unused); // unused arg
+#endif
 s32 Check_Term_Sub_Air(PLW* wk, s16 Distance, s16 Range);
+#if defined(TARGET_DC)
+s32 Check_Term_Sub();
+#else
 s32 Check_Term_Sub(PLW* wk, s16 Distance, s16 Range);
+#endif
 s32 Correct_Unit_PL(PLW* wk);
+#if defined(TARGET_DC)
+s32 Check_Term_Sub_Y();
+#else
 s32 Check_Term_Sub_Y(PLW* wk, s16 Distance, s16 Range);
+#endif
+#if defined(TARGET_DC)
+void Jump();
+#else
 void Jump(PLW* wk, s16 Jump_Dir);
+#endif
+#if defined(TARGET_DC)
+void Hi_Jump();
+#else
 void Hi_Jump(PLW* wk, s16 Pl_Number, s16 Jump_Dir);
+#endif
 s32 Check_Start_Hi_Jump(PLW* wk);
 s32 Check_Air_Guard(PLW* wk);
+#if defined(TARGET_DC)
+void Jump_Attack();
+#else
 void Jump_Attack(PLW* wk, s16 Reaction, s16 Time_Data, u16 Lever_Data, s16 Jump_Dir);
+#endif
+#if defined(TARGET_DC)
+void Jump_Attack_Term();
+#else
 void Jump_Attack_Term(PLW* wk, s16 Range_X, s16 Range_Y, s16 Reaction, u16 Lever_Data, s16 Jump_Dir, s16 Range_JX,
                       s16 Range_JY, s16 J_Lever_Data);
+#endif
+#if defined(TARGET_DC)
+s32 Check_SP_Jump_Attack();
+#else
 s32 Check_SP_Jump_Attack(PLW* wk, s16 Lever_Data);
+#endif
 s32 Check_VS_Air_Attack(PLW* wk, s16 Range_JX, s16 Range_JY, s16 J_Lever_Data);
+#if defined(TARGET_DC)
+void Hi_Jump_Attack();
+#else
 void Hi_Jump_Attack(PLW* wk, s16 Reaction, s16 Time_Data, u16 Lever_Data, s16 Jump_Dir);
+#endif
+#if defined(TARGET_DC)
+void Hi_Jump_Attack_Term();
+#else
 void Hi_Jump_Attack_Term(PLW* wk, s16 Range_X, s16 Range_Y, s16 Reaction, u16 Lever_Data, s16 Jump_Dir, s16 Range_JX,
                          s16 Range_JY, u16 J_Lever_Data);
+#endif
 s32 Check_Term_ABS_Distance(PLW* wk);
 s32 Check_Com_Add_Y(PLW* wk, s16 Pos_Y, s16 Range);
+#if defined(TARGET_DC)
+void ORO_JA_Term();
+#else
 void ORO_JA_Term(PLW* wk, s16 Reaction, s16 Jump_Dir, s16 JY, s16 Jump_Dir2, s16 RX, s16 RY, u16 Lever_Data, s16 RJX,
                  s16 RJY, u16 JLD);
+#endif
+#if defined(TARGET_DC)
+void ORO_HJA_Term();
+#else
 void ORO_HJA_Term(PLW* wk, s16 Reaction, s16 Jump_Dir, s16 JY, s16 Jump_Dir2, s16 RX, s16 RY, u16 Lever_Data, s16 RJX,
                   s16 RJY, u16 JLD);
+#endif
+#if defined(TARGET_DC)
+void Command_Attack();
+#else
 void Command_Attack(PLW* wk, s16 Reaction, u16 Tech_Number, s16 Power_Level, s16 Ex_Shot);
+#endif
+#if defined(TARGET_DC)
+s32 Hadou_Check();
+#else
 s32 Hadou_Check(PLW* wk, u16 Tech_Number);
+#endif
 s32 Check_Resume_Lever(PLW* wk);
+#if defined(TARGET_DC)
+void J_Command_Attack();
+#else
 void J_Command_Attack(PLW* wk, s16 Reaction, u16 Tech_Number, s16 Power_Level, s16 Ex_Shot);
+#endif
+#if defined(TARGET_DC)
+void Rapid_Command_Attack();
+#else
 void Rapid_Command_Attack(PLW* wk, s16 Reaction, u16 Tech_Number, s16 Shot, u16 Time);
+#endif
+#if defined(TARGET_DC)
+void Check_Rapid();
+#else
 void Check_Rapid(PLW* wk, u16 Tech_Number);
+#endif
+#if defined(TARGET_DC)
+void Setup_Rapid_End_Term();
+#else
 void Setup_Rapid_End_Term(PLW* wk, s16 Tech_Number);
+#endif
+#if defined(TARGET_DC)
+s32 Setup_Rapid_Time();
+#else
 s32 Setup_Rapid_Time(PLW* wk, u16 Tech_Number); // unused all args
+#endif
 void Rapid_Sub(PLW* wk);
 s32 Check_Rapid_End(PLW* wk);
+#if defined(TARGET_DC)
+s32 Check_Start_Command_Attack();
+#else
 s32 Check_Start_Command_Attack(PLW* wk, s16 Reaction, u16 Tech_Number);
+#endif
+#if defined(TARGET_DC)
+void ORO_JCA_Term();
+#else
 void ORO_JCA_Term(PLW* wk, s16 Reaction, s16 Jump_Dir, s16 JY, s16 Jump_Dir2, s16 RX, s16 RY, u16 Tech_Number,
                   s16 Power_Level, s16 Ex_Shot, s16 RJX, s16 RJY, u16 JLD);
+#endif
+#if defined(TARGET_DC)
+void ORO_HJCA_Term();
+#else
 void ORO_HJCA_Term(PLW* wk, s16 Reaction, s16 Jump_Dir, s16 JY, s16 Jump_Dir2, s16 RX, s16 RY, u16 Tech_Number,
                    s16 Power_Level, s16 Ex_Shot, s16 RJX, s16 RJY, u16 JLD);
+#endif
+#if defined(TARGET_DC)
+void Jump_Command_Attack_Term();
+#else
 void Jump_Command_Attack_Term(PLW* wk, s16 Reaction, u16 Tech_Number, s16 Power_Level, s16 Ex_Shot, s16 RX, s16 RY,
                               s16 Jump_Dir, s16 JRX, s16 JRY, u16 JLD);
+#endif
+#if defined(TARGET_DC)
+void Hi_Jump_Command_Attack_Term();
+#else
 void Hi_Jump_Command_Attack_Term(PLW* wk, s16 Reaction, u16 Tech_Number, s16 Power_Level, s16 Ex_Shot, s16 RX, s16 RY,
                                  s16 Jump_Dir, s16 JRX, s16 JRY, u16 JLD);
+#endif
+#if defined(TARGET_DC)
+s32 Check_Landed();
+#else
 s32 Check_Landed(PLW* wk, s16 Reaction);
+#endif
+#if defined(TARGET_DC)
+s32 Check_Dash_Hit();
+#else
 s32 Check_Dash_Hit(PLW* wk, u16 Tech_Number);
+#endif
+#if defined(TARGET_DC)
+s32 Setup_Front_or_Back();
+#else
 s32 Setup_Front_or_Back(PLW* wk, s16 xx);
+#endif
+#if defined(TARGET_DC)
+s32 Check_Hit_Shell();
+#else
 s32 Check_Hit_Shell(PLW* wk, WORK_Other* tmw, u16 Tech_Number);
+#endif
+#if defined(TARGET_DC)
+void Jump_Init();
+#else
 void Jump_Init(PLW* wk, s16 Jump_Dir);
+#endif
+#if defined(TARGET_DC)
+s32 Command_Type_00();
+#else
 s32 Command_Type_00(PLW* wk, s16 Power_Level, u16 Tech_Number, s16 Ex_Shot);
+#endif
+#if defined(TARGET_DC)
+s32 Command_Type_06();
+#else
 s32 Command_Type_06(PLW* wk, s16 Power_Level, u16 Tech_Number, s16 Ex_Shot); // unused last arg
+#endif
+#if defined(TARGET_DC)
+s32 Command_Type_01();
+#else
 s32 Command_Type_01(PLW* wk, s16 Power_Level, s16 Ex_Shot);                  // unused args
+#endif
 void Setup_Command_01(PLW* wk);
+#if defined(TARGET_DC)
+void Check_Store_Lever();
+#else
 void Check_Store_Lever(PLW* wk, u16 Tech_Number, s16 Next_Action, s16 Next_Menu);
+#endif
+#if defined(TARGET_DC)
+s32 Check_Store_Direction();
+#else
 s32 Check_Store_Direction(PLW* wk, u16 lever, s16 time);
+#endif
 s32 Select_Combo_Speed(PLW* wk);
 s32 Select_Reflection_Time(PLW* wk);
+#if defined(TARGET_DC)
+s32 Setup_Lv04();
+#else
 s32 Setup_Lv04(s16 xx);
+#endif
+#if defined(TARGET_DC)
+s32 Setup_Lv08();
+#else
 s32 Setup_Lv08(s16 xx);
+#endif
+#if defined(TARGET_DC)
+s32 Setup_Lv10();
+#else
 s32 Setup_Lv10(s16 xx);
+#endif
+#if defined(TARGET_DC)
+s32 Setup_Lv18();
+#else
 s32 Setup_Lv18(s16 xx);
+#endif
 s32 Setup_VS_Catch_Data(PLW* wk);
 s32 Setup_LP_Data(PLW* wk);
 s32 Setup_WT_Data(PLW* wk);
@@ -158,29 +470,65 @@ s32 Ck_Area_Shell(PLW* wk);
 void Ck_Distance_Lv(PLW* wk);
 void Ck_Distance_LvJ(PLW* wk);
 void Next_End(PLW* wk);
+#if defined(TARGET_DC)
+void Next_Another_Menu();
+#else
 void Next_Another_Menu(PLW* wk, s16 Next_Action, u16 Next_Menu);
+#endif
+#if defined(TARGET_DC)
+void Reaction_Sub();
+#else
 void Reaction_Sub(PLW* wk, s16 Reaction, s16 Power_Level);
+#endif
+#if defined(TARGET_DC)
+s32 Check_Meoshi_Attack();
+#else
 s32 Check_Meoshi_Attack(PLW* wk, s16 Reaction, s16 Power_Level); // unused last 2 args
+#endif
 s32 Get_Meoshi_Data(PLW* wk);
 void Reaction_Exit_Sub(PLW* wk);
 void Check_First_Menu(PLW* wk);
 void Select_Active(PLW* wk);
+#if defined(TARGET_DC)
+s32 Check_SA_Active();
+#else
 s32 Check_SA_Active(PLW* wk, s16* pl_id);
+#endif
+#if defined(TARGET_DC)
+void Setup_Follow();
+#else
 void Setup_Follow(PLW* wk, s16 Follow_Type);
+#endif
 void Decide_Follow_Menu(PLW* wk);
 s32 Select_Passive(PLW* wk);
+#if defined(TARGET_DC)
+void Devide_Level();
+#else
 void Devide_Level(s16 xx);
+#endif
 void Setup_Random(PLW* wk);
+#if defined(TARGET_DC)
+s32 Check_Dramatic();
+#else
 s32 Check_Dramatic(PLW* wk, s16 PL_id);
+#endif
 s32 Check_Passive(PLW* wk);
 s32 Check_Guard(PLW* wk);
 s32 Check_Makoto(PLW* wk);
 s32 Check_Flip_Term(PLW* wk, WORK* tmw);
 s32 Setup_EM_Rank_Index(PLW* wk);
 s32 Flip_Term_Correct(PLW* wk);
+#if defined(TARGET_DC)
+void Next_Be_Guard();
+#else
 void Next_Be_Guard(PLW* wk, WORK* em, s16 Type_Of_Guard);
+#endif
 s32 Check_Flip_Tech(WORK* em);
+#if defined(TARGET_DC)
+void Next_Be_Flip();
+#else
 void Next_Be_Flip(PLW* wk, s16 xx);
+#endif
 s32 Check_Diagonal_Shell(PLW* wk);
 s32 Check_Ignore_Shell2(WORK_Other* tmw);
 s32 Check_Shell(PLW* wk);
@@ -188,15 +536,35 @@ s32 Check_Shell_Another_in_Flip(PLW* wk);
 s32 Check_Ignore_Shell(WORK_Other* tmw);
 s32 Compute_Hit_Time(PLW* wk, WORK_Other* tmw);
 s32 Decide_Shell_Guard(PLW* wk, WORK_Other* tmw); // unused second arg
+#if defined(TARGET_DC)
+void Guard_or_Jump_VS_Shell();
+#else
 void Guard_or_Jump_VS_Shell(PLW* wk, WORK_Other* tmw, s16 xx);
+#endif
 void Setup_Shell_Disposal(PLW* wk, WORK_Other* tmw);
 void Next_Be_Shell_Guard(PLW* wk, WORK* tmw);
+#if defined(TARGET_DC)
+s32 Decide_Shell_Reaction();
+#else
 s32 Decide_Shell_Reaction(PLW* wk, WORK_Other* tmw, u16 dir_step); // unused second arg
+#endif
 s32 Ck_Distance_XX(s16 x1, s16 x2);
 s32 Check_Behind(PLW* wk, WORK_Other* tmw);
+#if defined(TARGET_DC)
+void Setup_Lever_LR();
+#else
 void Setup_Lever_LR(PLW* wk, s16 PL_id, s16 Lever);
+#endif
+#if defined(TARGET_DC)
+s32 Check_Exit_Term();
+#else
 s32 Check_Exit_Term(PLW* wk, WORK* em, s16 Exit_No);
+#endif
+#if defined(TARGET_DC)
+s32 VS_Jump_Term();
+#else
 s32 VS_Jump_Term(PLW* wk, WORK* em, s16* xx);
+#endif
 s32 Exit_Term_0000(PLW* wk, WORK* em);
 s32 Exit_Term_0001(PLW* wk, WORK* em);
 s32 Exit_Term_0002(PLW* wk, WORK* em);
@@ -206,11 +574,27 @@ s32 Exit_Term_0005(PLW* wk, WORK* em);
 s32 Exit_Term_0006(PLW* wk, WORK* em);
 s32 Exit_Term_0007(PLW* wk, WORK* em);
 s32 Exit_Term_0008(PLW* wk, WORK* em);
+#if defined(TARGET_DC)
+s32 Check_Drop_Term();
+#else
 s32 Check_Drop_Term(WORK* em, s16 Y);
+#endif
 s32 Check_SHINRYU(PLW* wk);
+#if defined(TARGET_DC)
+void Check_BOSS();
+#else
 void Check_BOSS(PLW* wk, u32 Next_Action, u16 Next_Menu);
+#endif
+#if defined(TARGET_DC)
+void Check_BOSS_EX();
+#else
 void Check_BOSS_EX(PLW* wk, u32 Next_Action, u16 Next_Menu);
+#endif
+#if defined(TARGET_DC)
+void ETC_Term();
+#else
 void ETC_Term(PLW* wk, s16 Exit_No, u32 Next_Action, u16 Next_Menu);
+#endif
 s32 ETC_Term_0000(PLW* wk, WORK* em);
 s32 ETC_Term_0001(PLW* wk, WORK* em);
 s32 ETC_Term_0002(PLW* wk, WORK* em);

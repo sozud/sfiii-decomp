@@ -22,7 +22,7 @@ const u16 ag_cc_table[8];
 const s16 app_pos_hosei[3][3];
 const s16 judge_gals_kage_tbl[8][4];
 const u8 ag_sel_table[22][4][4];
-u32* ag_char_table[];
+extern u32* ag_char_table[];
 
 void effect_C9_move(WORK_Other* ewk) {
 #if defined(TARGET_PS2)

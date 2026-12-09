@@ -668,7 +668,11 @@ void Com_Follow(PLW* wk) {
         return;
     }
 
+#if defined(TARGET_DC)
+    Pattern_Insurance(wk, 2, 0);
+#else
     Pattern_Insurance(wk, 3, 2);
+#endif
     Follow_Jmp_Tbl[wk->player_number](wk);
 }
 
@@ -1158,7 +1162,11 @@ void Float_4th(PLW* wk) {
     case 0:
         CP_No[wk->wu.id][2]++;
         Timer_00[wk->wu.id] = 4;
+#if defined(TARGET_DC)
+        Lever_Pool[wk->wu.id] = Setup_Guard_Lever(wk, 0);
+#else
         Lever_Pool[wk->wu.id] = Setup_Guard_Lever(wk, 1);
+#endif
         Lever_Buff[wk->wu.id] = Lever_Pool[wk->wu.id];
         break;
 

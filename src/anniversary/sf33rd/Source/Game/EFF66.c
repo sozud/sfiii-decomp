@@ -222,9 +222,17 @@ void Setup_Pos_66(WORK_Other* ewk) {
 
         if (ewk->master_priority == -0x3FFB) {
             if (ewk->wu.type == 10) {
+#if defined(TARGET_DC)
+                ewk->wu.position_x = -0x68;
+#else
                 ewk->wu.position_x = -0x60;
+#endif
             } else {
+#if defined(TARGET_DC)
+                ewk->wu.position_x = 0x58;
+#else
                 ewk->wu.position_x = 0x50;
+#endif
             }
         }
 

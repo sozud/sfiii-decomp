@@ -72,9 +72,9 @@ void Pause_Move(struct _TASK* task_ptr) {
     }
 }
 
-void Pause_Sleep(struct _TASK* /* unused */) {};
+void Pause_Sleep(struct _TASK* /* unused */) {}
 
-void Pause_Die(struct _TASK* /* unused */) {};
+void Pause_Die(struct _TASK* /* unused */) {}
 
 void Flash_Pause(struct _TASK* task_ptr) {
     void (*Flash_Jmp_Tbl[5])(

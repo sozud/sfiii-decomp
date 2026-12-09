@@ -61,7 +61,11 @@ void set_base_data_metamorphose(PLW* wk, s16 dmid);
 void set_base_data_tiny(PLW* wk);
 void setup_other_data(PLW* wk);
 s16 remake_sa_store_max(s16 ix, s16 store_max);
+#if defined(TARGET_DC)
+s32 remake_sa_gauge_len(s16 ix, s16 gauge_len);
+#else
 s16 remake_sa_gauge_len(s16 ix, s16 gauge_len);
+#endif
 void clear_super_arts_point(PLW* wk);
 void set_scrrrl();
 
@@ -1437,7 +1441,11 @@ s16 remake_sa_store_max(s16 ix, s16 store_max) {
     return num;
 }
 
+#if defined(TARGET_DC)
+s32 remake_sa_gauge_len(s16 ix, s16 gauge_len) {
+#else
 s16 remake_sa_gauge_len(s16 ix, s16 gauge_len) {
+#endif
     s16 num = gauge_len + sag_length_omake[omop_sag_len_ix[ix]] * 8;
 
     if (num < 0x40) {

@@ -46,7 +46,12 @@ __asm__(".include \"include/cri_macro.inc\"\n");
 #if !defined(TARGET_PS2)
 
 #ifndef __dead2
+#if defined(TARGET_DC)
+#define __dead2 // SHC has no __attribute__
+#define __func__ "" // nor C99 __func__
+#else
 #define __dead2 __attribute__((__noreturn__))
+#endif
 #endif
 
 void fatal_error(const s8* fmt, ...) __dead2;

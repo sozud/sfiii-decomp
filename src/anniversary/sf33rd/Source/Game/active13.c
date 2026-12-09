@@ -676,7 +676,7 @@ void Pattern13_0042(PLW* wk) {
 void Pattern13_0043(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -1, -0x7FC0, 8, 0x400, 0, -1, -1, -1);
+        Jump_Attack_Term(wk, -1, 0x8040, 8, 0x400, 0, -1, -1, -1);
         break;
 
     default:
@@ -688,7 +688,11 @@ void Pattern13_0043(PLW* wk) {
 void Pattern13_0044(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -1, -0x7FC0, 8, 0x40, 0, -1, -1, -1);
+#if defined(TARGET_DC)
+        Jump_Attack_Term(wk, -1, 0x8040, 8, 0x10, 0, -1, -1, -1);
+#else
+        Jump_Attack_Term(wk, -1, 0x8040, 8, 0x40, 0, -1, -1, -1);
+#endif
         break;
 
     default:
@@ -784,7 +788,11 @@ void Pattern13_0051(PLW* wk) {
 void Pattern13_0052(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Com_Random_Select(wk, 2, 0x31, 0x31, 0x31, 0x4B, 4);
+#else
         Com_Random_Select(wk, 2, 0x31, 0x31, 0x31, 0x32, 0);
+#endif
         break;
 
     default:
@@ -840,7 +848,7 @@ void Pattern13_0056(PLW* wk) {
         break;
 
     case 1:
-        Jump_Attack_Term(wk, -1, -0x7FB8, 8, 0x400, 1, -0x7F90, -1, 0x200);
+        Jump_Attack_Term(wk, -1, 0x8048, 8, 0x400, 1, 0x8070, -1, 0x200);
         break;
 
     default:
@@ -1184,7 +1192,11 @@ void Pattern13_0079(PLW* wk) {
 void Pattern13_0080(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Com_Random_Select(wk, 2, 0x11, 0x6B, 0x6C, 0x67, 4);
+#else
         Com_Random_Select(wk, 2, 0x31, 0x32, 0x33, 0x4C, 4);
+#endif
         break;
 
     default:

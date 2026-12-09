@@ -212,7 +212,7 @@ void effL1_trans(WORK* ewk) {
 
 void grade_data_disp() {
     // Do nothing
-};
+}
 
 void effL1_w_win_init(WORK_Other_CONN* ewk) {
     s16 i;

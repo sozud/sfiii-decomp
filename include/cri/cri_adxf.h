@@ -203,7 +203,11 @@ typedef struct _adxf_ptinfo {
     void *curdir;                /*	カレントディレクトリ(NULL:指定なし)	*/
     Sint32 ofst;                 /*	入れ子AFSファイル用					*/
     Sint32 top;                  /*	ファイル情報の先頭					*/
+#if defined(TARGET_DC) // SHC 5.x has no zero-length arrays
+    Sint32 file_sizes[1];
+#else
     Sint32 file_sizes[0];
+#endif
 } ADXF_PTINFO;
 #endif
 

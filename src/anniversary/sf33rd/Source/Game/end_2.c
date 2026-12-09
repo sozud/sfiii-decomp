@@ -206,7 +206,7 @@ void end_201_1000() {
     case 1:
         bgw_ptr->xy[0].cal -= bgw_ptr->speed_x;
 
-        if (bgw_ptr->xy[0].disp.pos < 193) {
+        if (bgw_ptr->xy[0].disp.pos <= 192) {
             bgw_ptr->r_no_1++;
         }
 

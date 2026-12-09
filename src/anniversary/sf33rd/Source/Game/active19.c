@@ -300,7 +300,7 @@ void Pattern19_0020(PLW* wk) {
 void Pattern19_0021(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -1, -0x7FA0, 0xB, 0x400, 0, -0x7FA0, -1, 0x200);
+        Jump_Attack_Term(wk, -1, 0x8060, 0xB, 0x400, 0, 0x8060, -1, 0x200);
         break;
 
     default:
@@ -544,15 +544,27 @@ void Pattern19_0037(PLW* wk) {
 void Pattern19_0038(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Adjust_Attack(wk, 0x0, -0x1);
+#else
         Adjust_Attack(wk, 0xB, 0x42);
+#endif
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Normal_Attack(wk, 0x6, 0x400);
+#else
         Normal_Attack(wk, 0xB, 0x400);
+#endif
         break;
 
     case 2:
+#if defined(TARGET_DC)
+        Command_Attack(wk, 8, 0x1C, 0xA, -1);
+#else
         Command_Attack(wk, 8, 0x1F, 0xA, -1);
+#endif
         break;
 
     default:
@@ -975,7 +987,11 @@ void Pattern19_0064(PLW* wk) {
 void Pattern19_0065(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Com_Random_Select(wk, 2, 0x40, 0x41, 0x42, 0x43, 1);
+#else
         Com_Random_Select(wk, 2, 0x31, 0x32, 0x33, 0x44, 1);
+#endif
         break;
 
     default:
@@ -987,7 +1003,11 @@ void Pattern19_0065(PLW* wk) {
 void Pattern19_0066(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Com_Random_Select(wk, 2, 0x40, 0x41, 0x42, 0x43, 1);
+#else
         Com_Random_Select(wk, 2, 0x38, 0x39, 0x3A, 0x45, 1);
+#endif
         break;
 
     default:
@@ -1099,11 +1119,19 @@ void Pattern19_0074(PLW* wk) {
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Command_Attack(wk, 12, 0x0, 0xB, -1);
+#else
         Command_Attack(wk, 8, 0x1D, 0xA, -1);
+#endif
         break;
 
     case 2:
+#if defined(TARGET_DC)
+        Command_Attack(wk, 8, 0x1E, 0x9, -1);
+#else
         Command_Attack(wk, 8, 0x1F, 0xA, -1);
+#endif
         break;
 
     default:

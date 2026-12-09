@@ -37,7 +37,11 @@ s16 set_judge_result();
 void check_result_extra();
 void set_caught_status(s16 ix);
 s32 check_pat_status(WORK* wk);
+#if defined(TARGET_DC)
+s32 check_blocking_flag(PLW* as, PLW* ds);
+#else
 s16 check_blocking_flag(PLW* as, PLW* ds);
+#endif
 void setup_catch_atthit(WORK* as, WORK* ds);
 void set_catch_hit_mark_pos(WORK* as, WORK* ds);
 void set_struck_status(s16 ix);

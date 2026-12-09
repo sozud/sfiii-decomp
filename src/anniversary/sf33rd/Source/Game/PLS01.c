@@ -128,7 +128,11 @@ void set_rl_waza(PLW* wk) {
     wk->wu.rl_waza = (em->rl_waza + 1) & 1;
 }
 
+#if defined(TARGET_DC)
+s32 check_rl_on_car(PLW* wk) {
+#else
 s16 check_rl_on_car(PLW* wk) {
+#endif
     s16 rnum;
 
     if (Bonus_Game_Flag != 20) {

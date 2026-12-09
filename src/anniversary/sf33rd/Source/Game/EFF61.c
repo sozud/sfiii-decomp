@@ -137,43 +137,43 @@ void EFF61_SLIDE_IN(WORK_Other_CONN* ewk) {
     if (Order[ewk->wu.dir_old] != 1) {
         ewk->wu.routine_no[0] = Order[ewk->wu.dir_old];
         ewk->wu.routine_no[1] = 0;
-        return;
-    }
+    } else {
+        switch (ewk->wu.routine_no[1]) {
+        case 0:
+            if (--Order_Timer[ewk->wu.dir_old]) {
+                break;
+            }
 
-    switch (ewk->wu.routine_no[1]) {
-    case 0:
-        if (--Order_Timer[ewk->wu.dir_old]) {
+            ewk->wu.routine_no[1]++;
+            ewk->wu.disp_flag = 1;
+            ewk->wu.xyz[0].disp.pos =
+                bg_w.bgw[ewk->wu.my_family - 1].wxy[0].disp.pos + Slide_Pos_Data_61[ewk->wu.char_index][0] + 384;
+            ewk->wu.xyz[1].disp.pos =
+                bg_w.bgw[ewk->wu.my_family - 1].wxy[1].disp.pos + Slide_Pos_Data_61[ewk->wu.char_index][1];
+            ewk->wu.position_z = 68;
+            ewk->wu.hit_quake =
+                bg_w.bgw[ewk->wu.my_family - 1].wxy[0].disp.pos + Slide_Pos_Data_61[ewk->wu.char_index][0];
+            ewk->wu.mvxy.a[0].sp = -0x400000;
+            ewk->wu.mvxy.d[0].sp = 0x50000;
+            break;
+
+        default:
+            ewk->wu.xyz[0].cal += ewk->wu.mvxy.a[0].sp;
+            ewk->wu.mvxy.a[0].sp += ewk->wu.mvxy.d[0].sp;
+
+            if (ewk->wu.hit_quake < ewk->wu.xyz[0].disp.pos) {
+                break;
+            }
+
+            if (Order[ewk->wu.dir_old] == ewk->wu.routine_no[0]) {
+                Order[ewk->wu.dir_old] = 0;
+            }
+
+            ewk->wu.routine_no[0] = 0;
+            ewk->wu.xyz[0].disp.pos = ewk->wu.hit_quake;
+            Menu_Cursor_Move--;
             break;
         }
-
-        ewk->wu.routine_no[1]++;
-        ewk->wu.disp_flag = 1;
-        ewk->wu.xyz[0].disp.pos =
-            bg_w.bgw[ewk->wu.my_family - 1].wxy[0].disp.pos + Slide_Pos_Data_61[ewk->wu.char_index][0] + 384;
-        ewk->wu.xyz[1].disp.pos =
-            bg_w.bgw[ewk->wu.my_family - 1].wxy[1].disp.pos + Slide_Pos_Data_61[ewk->wu.char_index][1];
-        ewk->wu.position_z = 68;
-        ewk->wu.hit_quake = bg_w.bgw[ewk->wu.my_family - 1].wxy[0].disp.pos + Slide_Pos_Data_61[ewk->wu.char_index][0];
-        ewk->wu.mvxy.a[0].sp = -0x400000;
-        ewk->wu.mvxy.d[0].sp = 0x50000;
-        break;
-
-    default:
-        ewk->wu.xyz[0].cal += ewk->wu.mvxy.a[0].sp;
-        ewk->wu.mvxy.a[0].sp += ewk->wu.mvxy.d[0].sp;
-
-        if (ewk->wu.hit_quake < ewk->wu.xyz[0].disp.pos) {
-            break;
-        }
-
-        if (Order[ewk->wu.dir_old] == ewk->wu.routine_no[0]) {
-            Order[ewk->wu.dir_old] = 0;
-        }
-
-        ewk->wu.routine_no[0] = 0;
-        ewk->wu.xyz[0].disp.pos = ewk->wu.hit_quake;
-        Menu_Cursor_Move--;
-        break;
     }
 }
 
@@ -194,7 +194,11 @@ void EFF61_SUDDENLY(WORK_Other_CONN* ewk) {
             bg_w.bgw[ewk->wu.my_family - 1].wxy[1].disp.pos + Slide_Pos_Data_61[ewk->wu.char_index][1];
         ewk->wu.position_z = 68;
 
+#if defined(TARGET_DC)
+        if (ewk->wu.char_index >= 52 && ewk->wu.char_index < 55) {
+#else
         if (ewk->wu.char_index >= 56 && ewk->wu.char_index < 59) {
+#endif
             ewk->wu.position_z = 20;
         }
 

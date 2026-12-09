@@ -14,7 +14,11 @@
 #include "sf33rd/Source/Game/bg_sub.h"
 #include "sf33rd/Source/Game/workuser.h"
 
+#if defined(TARGET_DC)
+s32 get_life_add_point(u8 num, s16 ori_add);
+#else
 s16 get_life_add_point(u8 num, s16 ori_add);
+#endif
 
 void (*const pl00_exatt_table[18])(PLW*);
 
@@ -137,7 +141,11 @@ void Att_RESURRECTION(PLW* wk) {
     }
 }
 
+#if defined(TARGET_DC)
+s32 get_life_add_point(u8 num, s16 ori_add) {
+#else
 s16 get_life_add_point(u8 num, s16 ori_add) {
+#endif
     s16 add_pts = ori_add;
     u16 ix = num - 20;
 

@@ -38,7 +38,7 @@ void check_ja_nmj_dummy_RTNM(PLW* wk);
 u8 get_cjdR(PLW*);
 
 void (*const plpat_lv_00[16])(PLW* wk);
-void (*const plxx_extra_attack_table[])();
+extern void (*const plxx_extra_attack_table[])();
 
 const u8* cjdr_karaburi_table[20];
 const u8* cjdr_hits_table[20];

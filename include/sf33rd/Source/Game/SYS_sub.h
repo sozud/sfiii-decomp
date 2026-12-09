@@ -11,7 +11,11 @@ s32 Switch_Screen(u8 Wipe_Type);                   // Range: 0x3A1CA0 -> 0x3A1D0
 s32 Switch_Screen_Revival(u8 Wipe_Type);           // Range: 0x3A1D10 -> 0x3A1D78
 u16 Convert_User_Setting(s16 PL_id);               // Range: 0x3A1D80 -> 0x3A21B4
 void Clear_Personal_Data(s16 PL_id);               // Range: 0x3A21C0 -> 0x3A2744
+#if defined(TARGET_DC)
+s32 Check_Count_Cut(s16 PL_id, s16 Limit);         // Range: 0x3A2750 -> 0x3A2850
+#else
 s16 Check_Count_Cut(s16 PL_id, s16 Limit);         // Range: 0x3A2750 -> 0x3A2850
+#endif
 void Disp_Personal_Count(s16 PL_id, s8 counter);   // Range: 0x3A2850 -> 0x3A28B8
 void Setup_Play_Type();                            // Range: 0x3A28C0 -> 0x3A2910
 void Clear_Flash_No();                             // Range: 0x3A2910 -> 0x3A2954

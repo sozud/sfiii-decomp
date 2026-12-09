@@ -396,7 +396,7 @@ void Passive09_0022(PLW* wk) {
         break;
 
     case 1:
-        Jump_Attack_Term(wk, -0x7F90, -0x7FC0, 8, 0x200, 0, -0x7F68, -1, 0x400);
+        Jump_Attack_Term(wk, 0x8070, 0x8040, 8, 0x200, 0, 0x8098, -1, 0x400);
         break;
 
     default:
@@ -668,7 +668,7 @@ void Passive09_0039(PLW* wk) {
 void Passive09_0040(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        EM_Term(wk, -1, -0x7FF0, 6, 6, 0x1F);
+        EM_Term(wk, -1, 0x8010, 6, 6, 0x1F);
         break;
 
     case 1:
@@ -1100,15 +1100,27 @@ void Passive09_0064(PLW* wk) {
 void Passive09_0065(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
+#if defined(TARGET_DC)
+        Approach_Walk(wk, 0x0, -1);
+#else
         Approach_Walk(wk, 0x37, 2);
+#endif
         break;
 
     case 1:
+#if defined(TARGET_DC)
+        Normal_Attack(wk, 0x6, 0x200);
+#else
         Normal_Attack(wk, 0xC, 0x200);
+#endif
         break;
 
     case 2:
+#if defined(TARGET_DC)
+        Command_Attack(wk, 8, 0x1C, 10, -1);
+#else
         Command_Attack(wk, 8, 0x1D, 8, -1);
+#endif
         break;
 
     default:
@@ -1508,7 +1520,7 @@ void Passive09_0086(PLW* wk) {
 void Passive09_0087(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FC0, -0x7FC0, 9, 0x200, 0, -0x7FB0, -1, 0x400);
+        Jump_Attack_Term(wk, 0x8040, 0x8040, 9, 0x200, 0, 0x8050, -1, 0x400);
         break;
 
     case 1:
@@ -1588,7 +1600,7 @@ void Passive09_0090(PLW* wk) {
 void Passive09_0091(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        EM_Term(wk, -0x7FB0, -0x7FF0, 6, 1, -1);
+        EM_Term(wk, 0x8050, 0x8010, 6, 1, -1);
         break;
 
     case 1:
@@ -1600,7 +1612,7 @@ void Passive09_0091(PLW* wk) {
         break;
 
     case 3:
-        SA_Term(wk, 0x35, 0xFFFF, 0x3A, 0);
+        SA_Term(wk, 0x35, -1, 0x3A, 0);
         break;
 
     default:
@@ -1772,7 +1784,11 @@ void Passive09_0102(PLW* wk) {
         break;
 
     case 3:
+#if defined(TARGET_DC)
+        J_Command_Attack(wk, 8, 0x1E, 8, -1);
+#else
         J_Command_Attack(wk, 8, 0x1F, 9, -1);
+#endif
         break;
 
     default:
@@ -1944,7 +1960,7 @@ void Passive09_0111(PLW* wk) {
 void Passive09_0112(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_JCA_Term(wk, 8, 1, 0x40, 0, -0x7FA0, -1, 0x2F, 0xA, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_JCA_Term(wk, 8, 1, 0x40, 0, 0x8060, -1, 0x2F, 0xA, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1956,7 +1972,7 @@ void Passive09_0112(PLW* wk) {
 void Passive09_0113(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_HJCA_Term(wk, 8, 1, 0x40, 0, -0x7FA0, -1, 0x2F, 0xA, -1, -0x7FB0, -0x7FD0, 0x400);
+        ORO_HJCA_Term(wk, 8, 1, 0x40, 0, 0x8060, -1, 0x2F, 0xA, -1, 0x8050, 0x8030, 0x400);
         break;
 
     default:
@@ -1968,7 +1984,11 @@ void Passive09_0113(PLW* wk) {
 void Passive09_0114(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        ORO_HJCA_Term(wk, 8, 2, 0x40, 0, -0x7FA0, -1, 0x2F, 0xA, -1, -0x7FB0, -0x7FD0, 0x400);
+#if defined(TARGET_DC)
+        ORO_HJCA_Term(wk, 8, 1, 0x40, 0, 0x8060, -1, 0x2F, 0xA, -1, 0x8050, 0x8030, 0x400);
+#else
+        ORO_HJCA_Term(wk, 8, 2, 0x40, 0, 0x8060, -1, 0x2F, 0xA, -1, 0x8050, 0x8030, 0x400);
+#endif
         break;
 
     default:
@@ -2100,7 +2120,7 @@ void Passive09_0124(PLW* wk) {
 void Passive09_0125(PLW* wk) {
     switch (CP_Index[wk->wu.id][0]) {
     case 0:
-        Jump_Attack_Term(wk, -0x7FD0, 0x10, 8, 0x110, 0, -1, -1, -1);
+        Jump_Attack_Term(wk, 0x8030, 0x10, 8, 0x110, 0, -1, -1, -1);
         break;
 
     default:

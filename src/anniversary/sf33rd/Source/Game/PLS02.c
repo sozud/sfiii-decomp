@@ -482,7 +482,11 @@ s16 get_sel_hosei_tbl_ix(s16 plnum) {
     return sel_hosei_tbl_ix[plnum];
 }
 
+#if defined(TARGET_DC)
+s32 check_work_position_bonus(WORK* hm, s16 tx) {
+#else
 s16 check_work_position_bonus(WORK* hm, s16 tx) {
+#endif
     s16 result = hm->xyz[0].disp.pos - tx;
     s16 num;
 
@@ -749,7 +753,11 @@ s8 get_guard_direction(WORK* as, WORK* ds) {
     return num;
 }
 
+#if defined(TARGET_DC)
+s32 cal_attdir(WORK* wk) {
+#else
 s16 cal_attdir(WORK* wk) {
+#endif
     s16 resdir = wk->att.dir;
 
     if (wk->rl_flag) {

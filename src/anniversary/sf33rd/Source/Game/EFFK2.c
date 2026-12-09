@@ -327,7 +327,7 @@ void disp_effK2(WORK* wk, WORK* mk, DADD* hk) {
     sort_push_request(wk);
 }
 
-void effK2_parts_move_type_0(WORK_Other* ewk, DADD*) {
+void effK2_parts_move_type_0(WORK_Other* ewk, DADD* unused) {
     switch (ewk->wu.routine_no[2]) {
     case 0:
         char_move(&ewk->wu);

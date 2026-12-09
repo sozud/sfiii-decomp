@@ -15,7 +15,11 @@ s32 check_special_attack(PLW* wk);
 void chainex_spat_cancel_kidou(WORK* wk);
 s32 check_leap_attack(PLW* wk);
 s32 check_nm_attack(PLW* wk);
+#if defined(TARGET_DC)
+s32 hikusugi_check(WORK* wk);
+#else
 s16 hikusugi_check(WORK* wk);
+#endif
 s32 check_chouhatsu(PLW* wk);
 s32 check_nagenuke_cmd(PLW* wk);
 s32 check_catch_attack(PLW* wk);
@@ -28,7 +32,11 @@ s32 cmd_ex_check(s16 px, s16 cx);
 s16 shot_data_convert(u16 sw);
 s16 shot_data_refresh(s16 sw);
 s16 renbanshot_conpaneshot(const s16* dadr, s16 pow);
+#if defined(TARGET_DC)
+s32 datacmd_conpanecmd(s16 dat);
+#else
 s16 datacmd_conpanecmd(s16 dat);
+#endif
 s32 check_renda_cancel(PLW* wk);
 s32 check_meoshi_cancel(PLW* wk);
 s16 get_meoshi_lever(s16 data);

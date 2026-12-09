@@ -25,10 +25,26 @@ extern const s16 kezuri_pow_table[5];
 
 s16 decord_if_jump(WORK* wk, UNK11* cpc, s16 ix);
 u16 get_comm_if_lever(WORK* wk);
+#if defined(TARGET_DC)
+s32 get_comm_if_shot(WORK* wk);
+#else
 u16 get_comm_if_shot(WORK* wk);
+#endif
+#if defined(TARGET_DC)
+s32 get_comm_if_shot_now_off(WORK* wk);
+#else
 u16 get_comm_if_shot_now_off(WORK* wk);
+#endif
+#if defined(TARGET_DC)
+s32 get_comm_if_shot_now(WORK* wk);
+#else
 u16 get_comm_if_shot_now(WORK* wk);
+#endif
+#if defined(TARGET_DC)
+s32 get_comm_if_lvsh(WORK* wk);
+#else
 u16 get_comm_if_lvsh(WORK* wk);
+#endif
 u8 get_comm_djmp_lever_dir(PLW* wk);
 void setup_comm_retmj(WORK* wk);
 static u16 check_xcopy_filter_se_req(WORK* wk);
@@ -2423,7 +2439,11 @@ u16 get_comm_if_lever(WORK* wk) {
     return num;
 }
 
+#if defined(TARGET_DC)
+s32 get_comm_if_shot(WORK* wk) {
+#else
 u16 get_comm_if_shot(WORK* wk) {
+#endif
     u16 num;
 
     if (wk->work_id == 1) {
@@ -2435,7 +2455,11 @@ u16 get_comm_if_shot(WORK* wk) {
     return num;
 }
 
+#if defined(TARGET_DC)
+s32 get_comm_if_shot_now_off(WORK* wk) {
+#else
 u16 get_comm_if_shot_now_off(WORK* wk) {
+#endif
     u16 num;
 
     if (wk->work_id == 1) {
@@ -2455,7 +2479,11 @@ u16 get_comm_if_shot_now_off(WORK* wk) {
     return num;
 }
 
+#if defined(TARGET_DC)
+s32 get_comm_if_shot_now(WORK* wk) {
+#else
 u16 get_comm_if_shot_now(WORK* wk) {
+#endif
     u16 num;
 
     if (wk->work_id == 1) {
@@ -2467,7 +2495,11 @@ u16 get_comm_if_shot_now(WORK* wk) {
     return num;
 }
 
+#if defined(TARGET_DC)
+s32 get_comm_if_lvsh(WORK* wk) {
+#else
 u16 get_comm_if_lvsh(WORK* wk) {
+#endif
     u16 num;
 
     if (wk->work_id == 1) {

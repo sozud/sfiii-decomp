@@ -94,7 +94,11 @@ void Player_move(PLW* wk, u16 lv_data) {
     plmain_lv_00[wk->wu.routine_no[0]](wk);
 }
 
+#if defined(TARGET_DC)
+s32 check_illegal_lever_data(u16 data) {
+#else
 u16 check_illegal_lever_data(u16 data) {
+#endif
     u16 lever = data & 0xF;
 
     data = (data & ~0xF) | Correct_Lv_Data[lever];

@@ -391,7 +391,11 @@ void cat_run_set2(WORK_Other* ewk) {
 }
 
 void cat_walk_set(WORK_Other* ewk) {
+#if defined(TARGET_DC)
+    set_char_move_init(&ewk->wu, 0, 25);
+#else
     set_char_move_init(&ewk->wu, 0, 27);
+#endif
 
     if (ewk->wu.rl_flag) {
         ewk->wu.mvxy.a[0].sp = 0x18000;

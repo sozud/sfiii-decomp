@@ -8,7 +8,11 @@ extern void (*const plmain_lv_00[5])(PLW* wk);
 extern void (*const plmain_lv_02[5])(PLW* wk);
 
 void Player_move(PLW* wk, u16 lv_data);
+#if defined(TARGET_DC)
+s32 check_illegal_lever_data(u16 data);
+#else
 u16 check_illegal_lever_data(u16 data);
+#endif
 void get_saikinnno_idouryou(PLW* wk);
 void demo_set_sa_full(SA_WORK* sa);
 void clear_attack_num(WORK* wk);

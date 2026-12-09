@@ -2525,4 +2525,4 @@ void complete_victory_pause() {
     Complete_Victory = 1;
 }
 
-void Game_Manage_13th() {};
+void Game_Manage_13th() {}
